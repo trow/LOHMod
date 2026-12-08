@@ -1,0 +1,55 @@
+IF
+	Die()
+THEN
+	RESPONSE #100
+		CreateVisualEffectObject("SPIMPPT",Myself)
+		CreateVisualEffectObject("SPDIMNDR",Myself)
+		DestroySelf()
+END
+
+IF
+	See([0.0.0.TANARI])
+THEN
+	RESPONSE #100
+		AttackReevaluate([0.0.0.TANARI],30)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	HPPercentLT(Myself,75)
+	HasItem("SCRL7o",Myself) // Protection From Magic Weapons
+THEN
+	RESPONSE #100
+		DisplayString(Myself,46153) // uses a scroll
+		UseItem("SCRL7o",Myself) // Protection From Magic Weapons
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	!StateCheck(LastSeenBy(Myself),STATE_PANIC)
+	Range(LastSeenBy(Myself),10)
+	!GlobalTimerNotExpired("LOHKD91DemFear","LOCALS")
+THEN
+	RESPONSE #100
+		SetGlobalTimer("LOHKD91DemFear","LOCALS",SIX_ROUNDS)
+		ForceSpell(NearestEnemyOf(Myself),LICH_FEAR)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	OR(3)
+		StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+		StateCheck(LastSeenBy(Myself),STATE_PANIC)
+		StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+THEN
+	RESPONSE #100
+		AttackOneRound(NearestEnemyOf(Myself))
+		AttackOneRound(NearestEnemyOf(Myself))
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		AttackReevaluate(NearestEnemyOf(Myself),30)
+END

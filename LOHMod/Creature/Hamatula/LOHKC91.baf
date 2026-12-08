@@ -1,0 +1,53 @@
+IF
+	Die()
+THEN
+	RESPONSE #100
+		CreateVisualEffectObject("SPPORTAL",Myself)
+		Wait(1)
+		DestroySelf()
+END
+
+IF
+	See([0.0.0.TANARI])
+THEN
+	RESPONSE #100
+		AttackReevaluate([0.0.0.TANARI],30)
+END
+
+IF
+	HPPercentLT(Myself,50)
+	HasItem("POTN52",Myself) // Potion of Extra Healing
+THEN
+	RESPONSE #100
+		DisplayString(Myself,46150) // quaffs a potion
+		UseItem("POTN52",Myself) // Potion of Extra Healing
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	RandomNum(2,1)
+	!GlobalTimerNotExpired("LOHKC91Magic","LOCALS")
+THEN
+	RESPONSE #100
+		SetGlobalTimer("LOHKC91Magic","LOCALS",SIX_ROUNDS)
+		ForceSpell(LastSeenBy(Myself),CLERIC_HOLD_PERSON)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	OR(3)
+		StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+		StateCheck(LastSeenBy(Myself),STATE_PANIC)
+		StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+THEN
+	RESPONSE #100
+		AttackOneRound(NearestEnemyOf(Myself))
+		AttackOneRound(NearestEnemyOf(Myself))
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		AttackReevaluate(NearestEnemyOf(Myself),30)
+END

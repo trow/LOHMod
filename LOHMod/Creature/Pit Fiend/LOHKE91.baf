@@ -1,0 +1,75 @@
+IF
+	Die()
+THEN
+	RESPONSE #100
+		CreateVisualEffectObject("SPIMPFR",Myself)
+		CreateVisualEffectObject("SPFIREPI",Myself)
+		Wait(1)
+		DestroySelf()
+END
+
+IF
+	See([0.0.0.TANARI])
+THEN
+	RESPONSE #100
+		AttackReevaluate([0.0.0.TANARI],30)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	!StateCheck(LastSeenBy(Myself),STATE_PANIC)
+	Range(LastSeenBy(Myself),10)
+	!GlobalTimerNotExpired("LOHKE91DemFear","LOCALS")
+THEN
+	RESPONSE #100
+		SetGlobalTimer("LOHKE91DemFear","LOCALS",SIX_ROUNDS)
+		ForceSpell(NearestEnemyOf(Myself),LICH_FEAR)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	!Global("LOHKE91Magic","LOCALS",1)
+THEN
+	RESPONSE #50
+		ForceSpell(LastSeenBy(Myself),WIZARD_TRUE_DISPEL_MAGIC)
+		SetGlobal("LOHKE91Magic","LOCALS",1)
+	RESPONSE #50
+		ReallyForceSpell(LastSeenBy(Myself),PAIN)
+		SetGlobal("LOHKE91Magic","LOCALS",1)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	RandomNum(2,1)
+	Global("LOHKE91Magic","LOCALS",1)
+	!GlobalTimerNotExpired("LOHKE91Attack","LOCALS")
+THEN
+	RESPONSE #100
+		ReallyForceSpell(LastSeenBy(Myself),WIZARD_FIREBALL)
+		SetGlobalTimer("LOHKE91Attack","LOCALS",THREE_ROUNDS)
+	RESPONSE #100
+		ReallyForceSpell(LastSeenBy(Myself),WIZARD_HOLD_PERSON)
+		SetGlobalTimer("LOHKE91Attack","LOCALS",THREE_ROUNDS)
+	RESPONSE #100
+		AttackReevaluate(NearestEnemyOf(Myself),15)
+		SetGlobalTimer("LOHKE91Attack","LOCALS",TWO_ROUNDS)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	OR(3)
+		StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+		StateCheck(LastSeenBy(Myself),STATE_PANIC)
+		StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+THEN
+	RESPONSE #100
+		AttackOneRound(NearestEnemyOf(Myself))
+		AttackOneRound(NearestEnemyOf(Myself))
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		AttackReevaluate(NearestEnemyOf(Myself),30)
+END

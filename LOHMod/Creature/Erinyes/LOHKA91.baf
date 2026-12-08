@@ -1,0 +1,95 @@
+IF
+	Die()
+THEN
+	RESPONSE #100
+		CreateVisualEffectObject("SPPLANAR",Myself)
+		DestroySelf()
+END
+
+IF
+	HPLT(Myself,2)
+THEN
+	RESPONSE #100
+		ReallyForceSpell(Myself,DRYAD_TELEPORT)
+END
+
+IF
+	See([0.0.0.TANARI])
+THEN
+	RESPONSE #100
+		AttackReevaluate([0.0.0.TANARI],30)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	RandomNum(2,1)
+	!CheckStatGT(LastSeenBy(Myself),50,RESISTMAGIC)
+	!GlobalTimerNotExpired("LOHKA91SpellAttack","LOCALS")
+THEN
+	RESPONSE #100
+		SetGlobalTimer("LOHKA91SpellAttack","LOCALS",THREE_ROUNDS)
+		ForceSpell(NearestEnemyOf(Myself),BEHOLDER_FEAR)
+	RESPONSE #100
+		SetGlobalTimer("LOHKA91SpellAttack","LOCALS",THREE_ROUNDS)
+		ForceSpell(NearestEnemyOf(Myself),ERINYES_CHARM)
+END
+
+IF
+	HPPercentLT(Myself,100)
+	HasItem("SCRL2B",Myself) // Stoneskin
+THEN
+	RESPONSE #100
+		DisplayString(Myself,46153) // uses a scroll
+		UseItem("SCRL2B",Myself) // Stoneskin
+END
+
+IF
+	HPPercentLT(Myself,50)
+	HasItem("POTN52",Myself) // Potion of Extra Healing
+THEN
+	RESPONSE #100
+		DisplayString(Myself,46150) // quaffs a potion
+		UseItem("POTN52",Myself) // Potion of Extra Healing
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	!Range(LastSeenBy(Myself),10)
+THEN
+	RESPONSE #100
+		EquipRanged()
+		AttackReevaluate(NearestEnemyOf(Myself),15)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	Range(LastSeenBy(Myself),10)
+THEN
+	RESPONSE #100
+		EquipMostDamagingMelee()
+		AttackReevaluate(NearestEnemyOf(Myself),15)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		AttackReevaluate(NearestEnemyOf(Myself),30)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	Range(LastSeenBy(Myself),10)
+THEN
+	RESPONSE #100
+		EquipMostDamagingMelee()
+		AttackReevaluate(NearestEnemyOf(Myself),15)
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		AttackReevaluate(NearestEnemyOf(Myself),30)
+END
+

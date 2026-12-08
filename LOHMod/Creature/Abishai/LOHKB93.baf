@@ -1,0 +1,37 @@
+IF
+	Die()
+THEN
+	RESPONSE #100
+		CreateVisualEffectObject("SPDIMNDR",Myself)
+		DestroySelf()
+END
+
+IF
+	AttackedBy([ANYONE],DEFAULT)
+	See(LastAttackerOf(Myself))
+	!StateCheck(LastSeenBy(Myself),STATE_REALLY_DEAD)
+	HasItem("POTN24",Myself) // Potion of Defense
+THEN
+	RESPONSE #100
+		DisplayString(Myself,46150) // quaffs a potion
+		UseItem("POTN24",Myself) // Potion of Defense
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+	OR(3)
+		StateCheck(LastSeenBy(Myself),STATE_HELPLESS)
+		StateCheck(LastSeenBy(Myself),STATE_PANIC)
+		StateCheck(LastSeenBy(Myself),STATE_STUNNED)
+THEN
+	RESPONSE #100
+		AttackOneRound(NearestEnemyOf(Myself))
+		AttackOneRound(NearestEnemyOf(Myself))
+END
+
+IF
+	See(NearestEnemyOf(Myself))
+THEN
+	RESPONSE #100
+		AttackReevaluate(NearestEnemyOf(Myself),30)
+END

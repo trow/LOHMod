@@ -1,0 +1,557 @@
+BACKUP ~LOHMod/backup~ // Backup Directory 
+AUTHOR ~Slughorn2007@163.com~ // Author's e-mail address 
+LANGUAGE ~English~ ~English~ ~LOHMod/TRA/english/setup.tra~ // English
+LANGUAGE ~Chinese(Simplified)~ ~schinese~ ~LOHMod/TRA/schinese/setup.tra~ // Chinese(Simplified)
+
+
+//********************************************************
+//                  LEGIONS OF HELL MOD
+//********************************************************
+
+
+BEGIN ~New Creature Animation~
+
+// TOB INSTALL CHECK
+REQUIRE_FILE ~Data/25Dialog.bif~ ~You must have Throne of Bhaal Installed first.~    
+
+// COPY DIRECTORY CONTENTS
+PRINT ~ Copying directory contents...~
+
+// COPY ORIGINAL IC_Cornugonski ANIMATION AND RENAME
+COPY_EXISTING ~MCORA1.bam~     ~override/MCORAa1.bam~
+COPY_EXISTING ~MCORA1e.bam~   ~override/MCORAa1e.bam~
+COPY_EXISTING ~MCORA2.bam~     ~override/MCORAa2.bam~
+COPY_EXISTING ~MCORA2e.bam~    ~override/MCORAa2e.bam~
+COPY_EXISTING ~MCORCA.bam~     ~override/MCORAca.bam~
+COPY_EXISTING ~MCORCAE.bam~   ~override/MCORAcae.bam~
+COPY_EXISTING ~MCORDE.bam~     ~override/MCORAde.bam~
+COPY_EXISTING ~MCORDEE.bam~    ~override/MCORAdee.bam~
+COPY_EXISTING ~MCORGH.bam~     ~override/MCORAgh.bam~
+COPY_EXISTING ~MCORGHE.bam~   ~override/MCORAghe.bam~
+COPY_EXISTING ~MCORGU.bam~     ~override/MCORAgu.bam~
+COPY_EXISTING ~MCORGUE.bam~     ~override/MCORAgue.bam~
+COPY_EXISTING ~MCORSC.bam~     ~override/MCORAsc.bam~
+COPY_EXISTING ~MCORSCE.bam~     ~override/MCORAsce.bam~
+COPY_EXISTING ~MCORSD.bam~     ~override/MCORAsd.bam~
+COPY_EXISTING ~MCORSDE.bam~     ~override/MCORAsde.bam~
+COPY_EXISTING ~MCORSL.bam~     ~override/MCORAsl.bam~
+COPY_EXISTING ~MCORSLE.bam~     ~override/MCORAsle.bam~
+COPY_EXISTING ~MCORSP.bam~     ~override/MCORAsp.bam~
+COPY_EXISTING ~MCORSPE.bam~     ~override/MCORAspe.bam~
+COPY_EXISTING ~MCORTW.bam~     ~override/MCORAtw.bam~
+COPY_EXISTING ~MCORTWE.bam~     ~override/MCORAtwe.bam~
+COPY_EXISTING ~MCORWK.bam~     ~override/MCORAWK.bam~
+COPY_EXISTING ~MCORWKE.bam~     ~override/MCORAWKe.bam~
+
+// COPY NEW CREATURE ANIMATION
+COPY ~LOHMod/bam/General~ ~override~ 
+COPY ~LOHMod/bam/Red Abishai~ ~override~ 
+COPY ~LOHMod/bam/Hamatula~ ~override~ 
+COPY ~LOHMod/bam/Osyluth~ ~override~ 
+COPY ~LOHMod/bam/Pit Fiend~ ~override~ 
+COPY ~LOHMod/bam/Green Abishai~ ~override~ 
+COPY ~LOHMod/bam/White Abishai~ ~override~ 
+
+// COPY IDS FILES
+COPY ~LOHMod/ids~ ~override~ 
+
+// PATCH CORNUGON WEAPON WITH AN AXE ANIMATION
+COPY_EXISTING ~CORNUGON.ITM~   ~override/LOHCorn.itm~
+WRITE_ASCII 0x0022 ~AX~
+WRITE_BYTE 0x001c 25
+
+// PATCH EXISTING CORNUGONS WITH THE NEW WEAPON
+COPY_EXISTING_REGEXP ~.*\.cre~ ~override~
+  READ_LONG  "0x0028" "animaionIDS"
+  PATCH_IF ("%animaionIDS%" = 57568) BEGIN
+    ADD_CRE_ITEM ~LOHCorn~ #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP
+  END
+
+
+BEGIN ~New Creatures~
+
+// TOB INSTALL CHECK
+REQUIRE_FILE ~Data/25Dialog.bif~ ~You must have Throne of Bhaal Installed first.~    
+
+// COPY DIRECTORY CONTENTS
+PRINT ~ Copying directory contents...~
+
+// ERINYES
+COPY ~LOHMod/Creature/Erinyes/Wings~ ~override~ 
+
+COPY ~LOHMod/Creature/Erinyes/LOHKA91.ITM~ ~override~  // Erinyes Wings
+  SAY NAME1 @001
+  SAY NAME2 @001
+  SAY UNIDENTIFIED_DESC @001
+  SAY DESC @001
+
+COPY ~LOHMod/Creature/Erinyes/LOHKA92.ITM~ ~override~  // Erinyes Minhp1
+  SAY NAME1 @002
+  SAY NAME2 @002
+  SAY UNIDENTIFIED_DESC @002
+  SAY DESC @002
+
+COPY ~LOHMod/Creature/Erinyes/LOHKA91.cre~ ~override~  // Erinyes
+  SAY NAME1 @003
+  SAY NAME2 @003
+
+COPY ~LOHMod/Creature/Erinyes/LOHKA91.eff~ ~override~
+
+COMPILE ~LOHMod/Creature/Erinyes/LOHKA91.baf~
+
+// CORNUGON
+COPY ~LOHMod/Creature/Cornugon/LOHKD91.cre~ ~override~  // Cornugon
+  SAY NAME1 @004
+  SAY NAME2 @004
+
+COPY ~LOHMod/Creature/Cornugon/LOHKD91.eff~ ~override~
+
+COMPILE ~LOHMod/Creature/Cornugon/LOHKD91.baf~
+
+// OSYLUTH
+COPY ~LOHMod/Creature/Osyluth/LOHKD93.cre~ ~override~  // Osyluth
+  SAY NAME1 @005
+  SAY NAME2 @005
+
+COPY ~LOHMod/Creature/Osyluth/LOHKD93.ITM~ ~override~  // Osyluth Weapon
+  SAY NAME1 @006
+  SAY NAME2 @006
+  SAY UNIDENTIFIED_DESC @006
+  SAY DESC @006
+
+COPY ~LOHMod/Creature/Osyluth/LOHKD93.eff~ ~override~
+
+COMPILE ~LOHMod/Creature/Osyluth/LOHKD93.baf~
+
+// ABISHAI
+COPY ~LOHMod/Creature/Abishai/LOHKB91.cre~ ~override~  // Red Abishai
+  SAY NAME1 @007
+  SAY NAME2 @007
+
+COPY ~LOHMod/Creature/Abishai/LOHKB92.cre~ ~override~  // Green Abishai
+  SAY NAME1 @008
+  SAY NAME2 @008
+
+COPY ~LOHMod/Creature/Abishai/LOHKB93.cre~ ~override~  // White Abishai
+  SAY NAME1 @009
+  SAY NAME2 @009
+
+COPY ~LOHMod/Creature/Abishai/LOHKB91.ITM~ ~override~  // Red Abishai Weapon
+  SAY NAME1 @010
+  SAY NAME2 @010
+  SAY UNIDENTIFIED_DESC @010
+  SAY DESC @010
+
+COPY ~LOHMod/Creature/Abishai/LOHKB92.ITM~ ~override~  // Green Abishai Weapon
+  SAY NAME1 @011
+  SAY NAME2 @011
+  SAY UNIDENTIFIED_DESC @011
+  SAY DESC @011
+
+COPY ~LOHMod/Creature/Abishai/LOHKB93.ITM~ ~override~  // White Abishai Weapon
+  SAY NAME1 @012
+  SAY NAME2 @012
+  SAY UNIDENTIFIED_DESC @012
+  SAY DESC @012
+
+COPY ~LOHMod/Creature/Abishai/LOHKB91.eff~ ~override~
+
+COPY ~LOHMod/Creature/Abishai/LOHKB92.eff~ ~override~
+
+COPY ~LOHMod/Creature/Abishai/LOHKB93.eff~ ~override~
+
+COMPILE ~LOHMod/Creature/Abishai/LOHKB91.baf~
+
+COMPILE ~LOHMod/Creature/Abishai/LOHKB92.baf~
+
+COMPILE ~LOHMod/Creature/Abishai/LOHKB93.baf~
+
+// Hamatula
+COPY ~LOHMod/Creature/Hamatula/LOHKC91.cre~ ~override~  // Hamatula
+  SAY NAME1 @013
+  SAY NAME2 @013
+
+COPY ~LOHMod/Creature/Hamatula/LOHKC91.ITM~ ~override~  // Hamatula Weapon
+  SAY NAME1 @014
+  SAY NAME2 @014
+  SAY UNIDENTIFIED_DESC @014
+  SAY DESC @014
+
+COPY ~LOHMod/Creature/Hamatula/LOHKC91.eff~ ~override~
+
+COMPILE ~LOHMod/Creature/Hamatula/LOHKC91.baf~
+
+// Pit Fiend
+COPY ~LOHMod/Creature/Pit fiend/LOHKE91.cre~ ~override~  // Pit Fiend
+  SAY NAME1 @015
+  SAY NAME2 @015
+
+COPY ~LOHMod/Creature/Pit fiend/LOHKE91.ITM~ ~override~  // Pit Fiend Weapon
+  SAY NAME1 @016
+  SAY NAME2 @016
+  SAY UNIDENTIFIED_DESC @016
+  SAY DESC @016
+
+COPY ~LOHMod/Creature/Pit fiend/LOHKE91.eff~ ~override~
+
+COMPILE ~LOHMod/Creature/Pit fiend/LOHKE91.baf~
+
+
+BEGIN ~Disciple Of Dispater The Fighter Kit~
+
+ADD_KIT ~LOHKA~ // Add Disciple Of Dispater The Fighter Kit
+~LOHKA                   1           1           1           1           1           1           1           1~
+~LOHKA       5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 5 2 2 5 5 5 2 2 2 2 2 2 2 2 2 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+~LOHKA                   9       0       0       9       0       0~
+~LOHKA                   0       0       0       0       0       0~
+~LOHKA                 17       0       0       0       0       0~
+~LOHKA                 15       0       0       0       0       0~
+~LOHKA                   0       0       1       0       0       1       0       0       1~
+~LOHKA                   0       1       1       1       1       0~
+~LOHMod\LOHKA\LOHKA.2DA~
+~K_F_H K_F_E K_F_HE K_F_G K_F_D K_F_HL K_F_HO~
+~0x00000001 2~
+~Fi0~
+~CHAN09 * HELM07 BAG20 RING06 RING31 * BOOT01 AMUL19 BRAC16 BELT06 AROW11,40 BULL03,40 BOLT06,40 POTN52,5 POTN04,2 POTN14,5 HAMM07 SW1H27 SW2H12~
+ SAY @101
+ SAY @102
+ SAY @103
+
+//Give Disciple Of Dispater Innate Ability
+COPY ~LOHMod\LOHKA\LOHKA01.SPL~ ~override~  // Disciple Of Dispater's Iron Hews
+  SAY NAME1 @104
+  SAY NAME2 @104
+  SAY UNIDENTIFIED_DESC @104
+  SAY DESC @104
+
+COPY_EXISTING ~SPPR506.spl~ ~override/LOHKA02.SPL~    // Disciple Of Dispater's Iron Skins
+  WRITE_LONG 0x1c "4"
+  WRITE_LONG 0x74 "4"
+  WRITE_LONG 0x9c "4"
+  WRITE_LONG 0xc4 "4"
+  WRITE_LONG 0xec "4"
+  WRITE_LONG 0x114 "4"
+  WRITE_LONG 0x13c "4"
+  WRITE_LONG 0x164 "4"
+  WRITE_LONG 0x18c "4"
+  WRITE_ASCII 0x76 ~SPPR506B~
+  WRITE_ASCII 0x9e ~SPPR506B~
+  WRITE_ASCII 0xc6 ~SPPR506B~
+  WRITE_ASCII 0xee ~SPPR506B~
+  WRITE_ASCII 0x116 ~SPPR506B~
+  WRITE_ASCII 0x13e ~SPPR506B~
+  WRITE_ASCII 0x166 ~SPPR506B~
+  WRITE_ASCII 0x18e ~SPPR506B~
+
+COPY ~LOHMod\LOHKA\LOHKA03.SPL~ ~override~  // Disciple Of Dispater's Iron Body
+  SAY NAME1 @105
+  SAY NAME2 @105
+  SAY UNIDENTIFIED_DESC @105
+  SAY DESC @105
+
+COPY ~LOHMod\LOHKA\LOHKA01.BAM~ ~override~
+
+COPY ~LOHMod\LOHKA\LOHKA02.BAM~ ~override~
+
+COPY ~LOHMod\LOHKA\LOHKA91.SPL~ ~override~  // Disciple Of Dispater's Summon Erinyes
+  SAY NAME1 @106
+  SAY NAME2 @106
+  SAY UNIDENTIFIED_DESC @106
+  SAY DESC @106
+
+
+BEGIN ~Disciple Of Mammon The Thief Kit~ 
+
+ADD_KIT ~LOHKB~ // Add Disciple Of Baalzebul The Thief Kit
+~LOHKB                   1           1           1           1           1           1           1           1~
+~LOHKB       0 1 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 0 0 0 1 1 0 1 1 1 1 1 1 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+~LOHKB                   0       9       0       9       0       0~
+~LOHKB                   0       0       0       0       0       0~
+~LOHKB                   0     17       0       0       0       0~
+~LOHKB                   0     15       0       0       0       0~
+~LOHKB                   0       0       1       0       0       1       0       0       1~
+~LOHKB                   1       1       1       0       1       0~
+~LOHMod\LOHKB\LOHKB.2DA~
+~K_T_D K_T_H K_T_HO K_T_HL K_T_E K_T_HE K_T_G~
+~0x00080000 4~
+~Th0~
+~LEAT14 * * BAG28 RING06 RING05 * BOOT02 AMUL19 BRAC16 BELT06 AROW11,40 BULL03,40 BOLT06,40 POTN52,5 POTN04,2 POTN14,5 DAGG12 SW1H28 STAF08~
+ SAY @201
+ SAY @202
+ SAY @203
+
+//Give Disciple Of Mammon Innate Ability
+
+COPY ~LOHMod\LOHKB\LOHKB01.SPL~ ~override~  // Disciple Of Mammon's Thief Skill Increase at LV5, 10, 15
+  SAY NAME1 @204
+  SAY NAME2 @204
+  SAY UNIDENTIFIED_DESC @204
+  SAY DESC @204
+
+COPY ~LOHMod\LOHKB\LOHKB02.SPL~ ~override~  // Disciple Of Mammon's Thief Skill Increase at LV20
+  SAY NAME1 @204
+  SAY NAME2 @204
+  SAY UNIDENTIFIED_DESC @204
+  SAY DESC @204
+
+COPY ~LOHMod\LOHKB\LOHKB03.SPL~ ~override~  // Disciple Of Mammon's Non-detection at LV16
+  SAY NAME1 @205
+  SAY NAME2 @205
+  SAY UNIDENTIFIED_DESC @205
+  SAY DESC @205
+
+COPY ~LOHMod\LOHKB\LOHKB05.SPL~ ~override~  // Disciple Of Mammon's Spell Divert
+  SAY NAME1 @206
+  SAY NAME2 @206
+  SAY UNIDENTIFIED_DESC @206
+  SAY DESC @206
+
+COPY ~LOHMod\LOHKB\LOHKB91.SPL~ ~override~  // Disciple Of Mammon's Summon Baatezu
+  SAY NAME1 @207
+  SAY NAME2 @207
+  SAY UNIDENTIFIED_DESC @207
+  SAY DESC @207
+
+
+BEGIN ~Disciple Of Mephistopheles The Fighter Kit~
+
+ADD_KIT ~LOHKC~ // Add Disciple Of Mephistopheles The Fighter Kit
+~LOHKC                   1           1           1           1           1           1           1           1~
+~LOHKC       2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+~LOHKC                   9       0       0       9       0       0~
+~LOHKC                   0       0       0       0       0       0~
+~LOHKC                 17       0       0       0       0       0~
+~LOHKC                 15       0       0       0       0       0~
+~LOHKC                   0       0       1       0       0       1       0       0       1~
+~LOHKC                   0       1       1       1       1       0~
+~LOHMod\LOHKC\LOHKC.2DA~
+~K_F_H K_F_E K_F_HE K_F_G K_F_D K_F_HL K_F_HO~
+~0x00000001 2~
+~Fi0~
+~CHAN09 * HELM07 BAG20 RING06 RING31 * BOOT01 AMUL19 BRAC16 BELT06 AROW11,40 BULL03,40 BOLT06,40 POTN52,5 POTN04,2 POTN14,5 HAMM07 SW1H27 SW2H12~
+ SAY @301
+ SAY @302
+ SAY @303
+
+//Give Disciple Of Mephistopheles Innate Ability
+COPY ~LOHMod\LOHKC\LOHKC01.SPL~ ~override~  // Disciple Of Mephistopheles's Fire Adept
+  SAY NAME1 @304
+  SAY NAME2 @304
+  SAY UNIDENTIFIED_DESC @304
+  SAY DESC @304
+
+COPY ~LOHMod\LOHKC\LOHKC02.SPL~ ~override~  // Disciple Of Mephistopheles's Fire Adept 2
+  SAY NAME1 @304
+  SAY NAME2 @304
+  SAY UNIDENTIFIED_DESC @304
+  SAY DESC @304
+
+COPY_EXISTING ~SPWI103.spl~ ~override/LOHKC03.SPL~    // Disciple Of Mephistopheles's Burning Hands
+  WRITE_LONG 0x1c "4"
+  WRITE_LONG 0x74 "4"
+  WRITE_LONG 0x9c "4"
+  WRITE_LONG 0xc4 "4"
+  WRITE_LONG 0xec "4"
+  WRITE_LONG 0x114 "4"
+  WRITE_LONG 0x13c "4"
+  WRITE_LONG 0x164 "4"
+  WRITE_LONG 0x18c "4"
+  WRITE_LONG 0x1b4 "4"
+  WRITE_LONG 0x1dc "4"
+  WRITE_ASCII 0x76 ~SPWI103B~
+  WRITE_ASCII 0x9e ~SPWI103B~
+  WRITE_ASCII 0xc6 ~SPWI103B~
+  WRITE_ASCII 0xee ~SPWI103B~
+  WRITE_ASCII 0x116 ~SPWI103B~
+  WRITE_ASCII 0x13e ~SPWI103B~
+  WRITE_ASCII 0x166 ~SPWI103B~
+  WRITE_ASCII 0x18e ~SPWI103B~
+  WRITE_ASCII 0x1b6 ~SPWI103B~
+  WRITE_ASCII 0x1de ~SPWI103B~
+
+COPY ~LOHMod\LOHKC\LOHKC04.SPL~ ~override~  // Disciple Of Mephistopheles's Fire Shield (Red)
+  SAY NAME1 @305
+  SAY NAME2 @305
+  SAY UNIDENTIFIED_DESC @305
+  SAY DESC @305
+
+COPY ~LOHMod\LOHKC\LOHKC05.SPL~ ~override~  // Disciple Of Mephistopheles's Hellfire Storm
+  SAY NAME1 @306
+  SAY NAME2 @306
+  SAY UNIDENTIFIED_DESC @306
+  SAY DESC @306
+
+COPY ~LOHMod\LOHKC\LOHKC06.SPL~ ~override~  // Disciple Of Mephistopheles's Body of Flame
+  SAY NAME1 @307
+  SAY NAME2 @307
+  SAY UNIDENTIFIED_DESC @307
+  SAY DESC @307
+
+COPY ~LOHMod\LOHKC\LOHKC01.ITM~ ~override~  // Fist created by Body of Flame
+  SAY NAME1 @0308
+  SAY NAME2 @0308
+  SAY UNIDENTIFIED_DESC @0308
+  SAY DESC @0308
+
+COPY ~LOHMod\LOHKC\LOHKC07.SPL~ ~override~  // Disciple Of Mephistopheles's Body of Flame's fire damage
+  SAY NAME1 @309
+  SAY NAME2 @309
+  SAY UNIDENTIFIED_DESC @309
+  SAY DESC @309
+
+COPY ~LOHMod\LOHKC\LOHKC01.BAM~ ~override~
+
+COPY ~LOHMod\LOHKC\LOHKC91.SPL~ ~override~  // Disciple Of Mephistopheles's Summon Hamatula
+  SAY NAME1 @310
+  SAY NAME2 @310
+  SAY UNIDENTIFIED_DESC @310
+  SAY DESC @310
+
+
+BEGIN ~Disciple Of Baalzebul The Thief Kit~ 
+
+ADD_KIT ~LOHKD~ // Add Disciple Of Baalzebul The Thief Kit
+~LOHKD                   1           1           1           1           1           1           1           1~
+~LOHKD       0 1 0 0 1 0 0 1 0 1 1 0 0 1 1 1 0 1 0 0 0 0 1 1 0 1 1 1 1 1 1 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+~LOHKD                   0       9       0       9       0       0~
+~LOHKD                   0       0       0       0       0       0~
+~LOHKD                   0     17       0       0       0       0~
+~LOHKD                   0     15       0       0       0       0~
+~LOHKD                   0       0       1       0       0       1       0       0       1~
+~LOHKD                   1       1       1       0       1       0~
+~LOHMod\LOHKD\LOHKD.2DA~
+~K_T_D K_T_H K_T_HO K_T_HL K_T_E K_T_HE K_T_G~
+~0x00080000 4~
+~Th0~
+~LEAT14 * * BAG28 RING06 RING05 * BOOT02 AMUL19 BRAC16 BELT06 AROW11,40 BULL03,40 BOLT06,40 POTN52,5 POTN04,2 POTN14,5 DAGG12 SW1H28 STAF08~
+ SAY @401
+ SAY @402
+ SAY @403
+
+//Give Disciple Of Baalzebul Innate Ability
+
+COPY ~LOHMod\LOHKD\LOHKD01.SPL~ ~override~  // Disciple Of Baalzebul's Charisma Increase at LV20
+  SAY NAME1 @404
+  SAY NAME2 @404
+  SAY UNIDENTIFIED_DESC @404
+  SAY DESC @404
+
+COPY_EXISTING ~SPWI104.spl~ ~override/LOHKD02.spl~    //Disciple Of Baalzebul's Charm Person
+  WRITE_LONG 0x1c "4"
+  WRITE_LONG 0x74 "4"
+  WRITE_ASCII 0x76 ~SPWI104B~
+
+COPY_EXISTING ~SPPR517.spl~ ~override/LOHKD03.spl~    //Disciple Of Baalzebul's Insect Plague 
+  WRITE_LONG 0x1c "4"
+  WRITE_LONG 0x74 "4"
+  WRITE_ASCII 0x76 ~SPPR517B~
+
+COPY ~LOHMod\LOHKD\LOHKD91.SPL~ ~override~  // Disciple Of Baalzebul's Summon Baatezu
+  SAY NAME1 @405
+  SAY NAME2 @405
+  SAY UNIDENTIFIED_DESC @405
+  SAY DESC @405
+
+
+BEGIN ~Disciple Of Asmodeus The Cleric Kit~ 
+
+ADD_KIT ~LOHKE~ // Add Disciple Of Asmodeus The Cleric Kit 
+~LOHKE                   0           0           1           1           0           1           0           0~
+~LOHKE       0 0 0 0 1 1 0 1 0 0 0 0 0 0 0 0 1 1 0 0 1 1 1 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0~
+~LOHKE                   0       0       0       0     12       0~
+~LOHKE                   0       0       0       0       0       0~
+~LOHKE                   0       0       0       0     17       0~
+~LOHKE                   0       0       0       0     15       0~
+~LOHKE                   0       0       1       0       0       1       0       0       0~
+~LOHKE                   1       0       1       1       0       1~
+~LOHMod\LOHKE\LOHKE.2DA~
+~K_C_H K_C_E K_C_HE K_C_G K_C_D K_C_HL K_C_HO~
+~0x01000000 3~
+~Cl0~
+~CHAN09 * HELM07 BAG26 RING06 RING31 * BOOT01 AMUL20 BRAC10 BELT06 AROW11,40 BULL03,40 BOLT06,40 POTN52,5 POTN04,2 POTN14,5 HAMM07 SW1H27 STAF08~
+ SAY @501
+ SAY @502
+ SAY @503
+
+
+
+//New Spell for Disciple Of Asmodeus
+
+COPY_EXISTING ~SPWI104.spl~ ~override/LOHKE01.spl~    // Charm Person
+  WRITE_LONG 0x1c "2"
+
+//Give Disciple Of Asmodeus Innate Ability
+
+COPY ~LOHMod\LOHKE\LOHKE02.SPL~ ~override~  // Disciple Of Asmodeus's Command
+  SAY NAME1 @504
+  SAY NAME2 @504
+  SAY UNIDENTIFIED_DESC @504
+  SAY DESC @504
+
+COPY ~LOHMod\LOHKE\LOHKE03.SPL~ ~override~  // Disciple Of Asmodeus's Dread Might
+  SAY NAME1 @505
+  SAY NAME2 @505
+  SAY UNIDENTIFIED_DESC @505
+  SAY DESC @505
+
+COPY ~LOHMod\LOHKE\LOHKE04.SPL~ ~override~  // Disciple Of Asmodeus's Evil Authority
+  SAY NAME1 @506
+  SAY NAME2 @506
+  SAY UNIDENTIFIED_DESC @506
+  SAY DESC @506
+
+COPY ~LOHMod\LOHKE\LOHKE01.bam~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE03.bam~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE01.eff~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE02.eff~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE03.eff~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE04.eff~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE05.eff~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE06.eff~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE07.eff~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE05.SPL~ ~override~  // Disciple Of Asmodeus's Summon Hellcat
+  SAY NAME1 @507
+  SAY NAME2 @507
+  SAY UNIDENTIFIED_DESC @507
+  SAY DESC @507
+
+COPY ~LOHMod\LOHKE\LOHKE02.bam~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE06.SPL~ ~override~  // Disciple Of Asmodeus's Learn Secret
+  SAY NAME1 @511
+  SAY NAME2 @511
+  SAY UNIDENTIFIED_DESC @511
+  SAY DESC @511
+
+// Hellcat
+COPY ~LOHMod\LOHKE\LOHKE11.cre~ ~override~  // Hellcat
+  SAY NAME1 @508
+  SAY NAME2 @508
+
+COPY ~LOHMod\LOHKE\LOHKE11.eff~ ~override~
+
+COPY ~LOHMod\LOHKE\LOHKE11.itm~ ~override~ // Hellcat Weapon
+  SAY NAME1 @509
+  SAY NAME2 @509
+  SAY UNIDENTIFIED_DESC @509
+  SAY DESC @509
+
+COMPILE ~LOHMod\LOHKE\LOHKE11.baf~
+
+COPY ~LOHMod\LOHKE\LOHKE91.SPL~ ~override~  // Disciple Of Asmodeus's Summon Baatezu
+  SAY NAME1 @510
+  SAY NAME2 @510
+  SAY UNIDENTIFIED_DESC @510
+  SAY DESC @510
+
+
+AT_INTERACTIVE_EXIT ~LOHMod/TRA/schinese/readme.txt~
